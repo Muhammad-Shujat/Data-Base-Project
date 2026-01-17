@@ -1,0 +1,393 @@
+create database movie;
+use movie;
+
+CREATE TABLE Admin (
+    Admin_ID INT,
+    Admin_Name VARCHAR(100),
+    Email VARCHAR(100),
+    Password VARCHAR(100)
+);
+
+CREATE TABLE User (
+    User_ID INT,
+    Admin_ID INT,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Password VARCHAR(100)
+);
+
+CREATE TABLE Movie (
+    Movie_ID INT,
+    Director_ID INT,
+    Genre_ID INT,
+    Title VARCHAR(150),
+    Language VARCHAR(50),
+    Release_Date DATE,
+    Duration INT
+);
+
+CREATE TABLE Genre (
+    Genre_ID INT,
+    Genre_Name VARCHAR(50)
+);
+
+CREATE TABLE Director (
+    Director_ID INT,
+    Director_Name VARCHAR(100)
+);
+
+CREATE TABLE Actor (
+    Actor_ID INT,
+    Actor_Name VARCHAR(100)
+);
+
+CREATE TABLE Rating (
+    Rating_ID INT,
+    Movie_ID INT,
+    User_ID INT,
+    Rating_Value DECIMAL(3,1)
+);
+
+CREATE TABLE Review (
+    Review_ID INT,
+    Movie_ID INT,
+    User_ID INT,
+    Review_Text TEXT
+);
+
+CREATE TABLE Watchlist (
+    Watchlist_ID INT,
+    Movie_ID INT,
+    User_ID INT
+);
+
+CREATE TABLE Recommendation (
+    Rec_ID INT,
+    Movie_ID INT,
+    User_ID INT
+);
+
+CREATE TABLE Preference (
+    Pref_ID INT,
+    User_ID INT
+);
+
+CREATE TABLE Movie_Actor (
+    Movie_ID INT,
+    Actor_ID INT
+);
+
+ALTER TABLE Admin ADD CONSTRAINT pk_admin PRIMARY KEY (Admin_ID);
+ALTER TABLE User ADD CONSTRAINT pk_user PRIMARY KEY (User_ID);
+ALTER TABLE Movie ADD CONSTRAINT pk_movie PRIMARY KEY (Movie_ID);
+ALTER TABLE Genre ADD CONSTRAINT pk_genre PRIMARY KEY (Genre_ID);
+ALTER TABLE Director ADD CONSTRAINT pk_director PRIMARY KEY (Director_ID);
+ALTER TABLE Actor ADD CONSTRAINT pk_actor PRIMARY KEY (Actor_ID);
+ALTER TABLE Rating ADD CONSTRAINT pk_rating PRIMARY KEY (Rating_ID);
+ALTER TABLE Review ADD CONSTRAINT pk_review PRIMARY KEY (Review_ID);
+ALTER TABLE Watchlist ADD CONSTRAINT pk_watchlist PRIMARY KEY (Watchlist_ID);
+ALTER TABLE Recommendation ADD CONSTRAINT pk_recommendation PRIMARY KEY (Rec_ID);
+ALTER TABLE Preference ADD CONSTRAINT pk_preference PRIMARY KEY (Pref_ID);
+ALTER TABLE Movie_Actor ADD CONSTRAINT pk_movie_actor PRIMARY KEY (Movie_ID, Actor_ID);
+
+ALTER TABLE User
+    ADD CONSTRAINT fk_user_admin FOREIGN KEY (Admin_ID) REFERENCES Admin(Admin_ID);
+
+ALTER TABLE Movie
+    ADD CONSTRAINT fk_movie_director FOREIGN KEY (Director_ID) REFERENCES Director(Director_ID),
+    ADD CONSTRAINT fk_movie_genre FOREIGN KEY (Genre_ID) REFERENCES Genre(Genre_ID);
+
+ALTER TABLE Rating
+    ADD CONSTRAINT fk_rating_movie FOREIGN KEY (Movie_ID) REFERENCES Movie(Movie_ID),
+    ADD CONSTRAINT fk_rating_user FOREIGN KEY (User_ID) REFERENCES User(User_ID);
+
+
+ALTER TABLE Review
+    ADD CONSTRAINT fk_review_movie FOREIGN KEY (Movie_ID) REFERENCES Movie(Movie_ID),
+    ADD CONSTRAINT fk_review_user FOREIGN KEY (User_ID) REFERENCES User(User_ID);
+
+ALTER TABLE Watchlist
+    ADD CONSTRAINT fk_watchlist_movie FOREIGN KEY (Movie_ID) REFERENCES Movie(Movie_ID),
+    ADD CONSTRAINT fk_watchlist_user FOREIGN KEY (User_ID) REFERENCES User(User_ID);
+
+ALTER TABLE Recommendation
+    ADD CONSTRAINT fk_rec_movie FOREIGN KEY (Movie_ID) REFERENCES Movie(Movie_ID),
+    ADD CONSTRAINT fk_rec_user FOREIGN KEY (User_ID) REFERENCES User(User_ID);
+
+ALTER TABLE Preference
+    ADD CONSTRAINT fk_pref_user FOREIGN KEY (User_ID) REFERENCES User(User_ID);
+    
+    
+
+ALTER TABLE Movie_Actor
+    ADD CONSTRAINT fk_movieactor_movie FOREIGN KEY (Movie_ID) REFERENCES Movie(Movie_ID),
+    ADD CONSTRAINT fk_movieactor_actor FOREIGN KEY (Actor_ID) REFERENCES Actor(Actor_ID);
+    
+    
+INSERT INTO Admin (Admin_ID, Admin_Name, Email, Password)
+VALUES
+(1, 'John Smith', 'john.smith@admin.com', 'admin123'),
+(2, 'Sara Khan', 'sara.khan@admin.com', 'admin456');
+
+INSERT INTO User (User_ID, Admin_ID, Name, Email, Password)
+VALUES
+(1, 1, 'Ali Raza', 'ali.raza@gmail.com', 'user123'),
+(2, 1, 'Fatima Noor', 'fatima.noor@gmail.com', 'user456'),
+(3, 2, 'Bilal Ahmed', 'bilal.ahmed@gmail.com', 'user789');
+
+INSERT INTO Genre (Genre_ID, Genre_Name)
+VALUES
+(1, 'Action'),
+(2, 'Comedy'),
+(3, 'Drama'),
+(4, 'Sci-Fi');
+
+INSERT INTO Director (Director_ID, Director_Name)
+VALUES
+(1, 'Christopher Nolan'),
+(2, 'Steven Spielberg'),
+(3, 'Greta Gerwig');
+
+
+INSERT INTO Movie (Movie_ID, Director_ID, Genre_ID, Title, Language, Release_Date, Duration)
+VALUES
+(1, 1, 4, 'Inception', 'English', '2010-07-16', 148),
+(2, 2, 1, 'Jurassic Park', 'English', '1993-06-11', 127),
+(3, 3, 3, 'Barbie', 'English', '2023-07-21', 114);
+
+INSERT INTO Actor (Actor_ID, Actor_Name)
+VALUES
+(1, 'Leonardo DiCaprio'),
+(2, 'Jeff Goldblum'),
+(3, 'Margot Robbie'),
+(4, 'Ryan Gosling');
+
+INSERT INTO Movie_Actor (Movie_ID, Actor_ID)
+VALUES
+(1, 1),
+(2, 2),
+(3, 3),
+(3, 4);
+
+INSERT INTO Rating (Rating_ID, Movie_ID, User_ID, Rating_Value)
+VALUES
+(1, 1, 1, 9.0),
+(2, 2, 2, 8.5),
+(3, 3, 3, 7.8);
+
+
+
+
+INSERT INTO Review (Review_ID, Movie_ID, User_ID, Review_Text)
+VALUES
+(1, 1, 1, 'Mind-blowing concept and visuals.'),
+(2, 2, 2, 'A classic adventure movie.'),
+(3, 3, 3, 'Fun and colorful with strong performances.');
+
+INSERT INTO Watchlist (Watchlist_ID, Movie_ID, User_ID)
+VALUES
+(1, 3, 1),
+(2, 1, 2),
+(3, 2, 3);
+
+INSERT INTO Recommendation (Rec_ID, Movie_ID, User_ID)
+VALUES
+(1, 2, 1),
+(2, 3, 2),
+(3, 1, 3);
+
+INSERT INTO Preference (Pref_ID, User_ID)
+VALUES
+(1, 1),
+(2, 2),
+(3, 3);
+
+ALTER TABLE User MODIFY COLUMN Email VARCHAR(100) NOT NULL;
+ALTER TABLE Movie MODIFY COLUMN Title VARCHAR(150) NOT NULL;
+ALTER TABLE Rating MODIFY COLUMN Rating_Value DECIMAL(3,1) NOT NULL;
+
+ALTER TABLE User ADD CONSTRAINT uq_user_email UNIQUE (Email);
+ALTER TABLE Admin ADD CONSTRAINT uq_admin_email UNIQUE (Email);
+ALTER TABLE Rating ADD CONSTRAINT uq_user_movie_rating UNIQUE (User_ID, Movie_ID);
+
+ALTER TABLE Rating ADD CONSTRAINT chk_rating_range CHECK (Rating_Value >= 0 AND Rating_Value <= 10);
+ALTER TABLE Movie ADD CONSTRAINT chk_duration_positive CHECK (Duration > 0);
+
+ALTER TABLE Movie MODIFY COLUMN Language VARCHAR(50) DEFAULT 'English';
+ALTER TABLE Rating MODIFY COLUMN Rating_Value DECIMAL(3,1) DEFAULT 5.0;
+ALTER TABLE User MODIFY COLUMN Password VARCHAR(100) DEFAULT 'temp1234';
+
+SELECT * FROM User 
+WHERE Email = 'ali.raza@gmail.com';
+
+SELECT Title, Language, Release_Date 
+FROM Movie 
+WHERE Genre_ID = 1;
+
+SELECT * FROM Rating 
+WHERE Rating_Value > 8.0;
+
+SELECT * FROM User WHERE Admin_ID = 1 AND Email LIKE '%gmail%';
+
+SELECT * FROM Movie WHERE Genre_ID = 1 OR Genre_ID = 4;
+
+SELECT u.Name AS UserName, u.Email AS UserEmail FROM User u;
+
+SELECT Title, Duration, Duration/60 AS Duration_In_Hours FROM Movie;
+
+SELECT m.Title AS MovieTitle, d.Director_Name AS Director FROM Movie m, Director d WHERE m.Director_ID = d.Director_ID;
+
+SELECT DISTINCT Genre_ID FROM Movie;
+
+SELECT DISTINCT Language FROM Movie;
+
+SELECT DISTINCT Rating_Value FROM Rating;
+
+SELECT * FROM Rating ORDER BY Rating_Value DESC;
+
+SELECT * FROM Movie ORDER BY Release_Date DESC, Title ASC;
+
+SELECT * FROM User ORDER BY Name LIMIT 2;
+
+DELETE FROM Watchlist WHERE User_ID IN (SELECT User_ID FROM User WHERE Name LIKE 'Test%');
+
+UPDATE User SET Email = 'updated@gmail.com' WHERE User_ID = 1;
+
+UPDATE Movie SET Duration = Duration + 10, Language = 'English' WHERE Movie_ID = 1;
+
+SELECT * FROM User u WHERE EXISTS (
+    SELECT 1 FROM Rating r WHERE r.User_ID = u.User_ID
+);
+
+SELECT * FROM Admin a WHERE EXISTS (
+    SELECT 1 FROM User u WHERE u.Admin_ID = a.Admin_ID
+);
+
+SELECT COUNT(*) AS Total_Movies FROM Movie;
+SELECT SUM(Duration) AS Total_Duration FROM Movie;
+SELECT MAX(Rating_Value) AS Highest_Rating,
+       MIN(Rating_Value) AS Lowest_Rating,
+       AVG(Rating_Value) AS Average_Rating
+FROM Rating;
+
+SELECT Movie_ID, AVG(Rating_Value) AS Avg_Rating 
+FROM Rating 
+GROUP BY Movie_ID;
+
+SELECT Genre_ID, COUNT(*) AS Movie_Count 
+FROM Movie 
+GROUP BY Genre_ID;
+
+SELECT Admin_ID, COUNT(*) AS User_Count 
+FROM User 
+GROUP BY Admin_ID;
+
+CREATE VIEW RatingRange AS
+SELECT 
+    Movie_ID,
+    MAX(Rating_Value) AS HighestRating,
+    MIN(Rating_Value) AS LowestRating,
+    COUNT(Rating_ID) AS TotalRatings
+FROM Rating
+GROUP BY Movie_ID;
+
+SELECT * FROM RatingRange;
+
+
+SELECT m.Title, g.Genre_Name
+FROM Movie m
+JOIN Genre g ON m.Genre_ID = g.Genre_ID;
+
+SELECT m.Title, d.Director_Name
+FROM Movie m
+JOIN Director d ON m.Director_ID = d.Director_ID;
+
+SELECT m.Title, rv.User_ID, rv.Review_Text
+FROM Review rv
+JOIN Movie m ON rv.Movie_ID = m.Movie_ID;
+
+
+SELECT Movie_ID, AVG(Rating_Value) AS AvgRating
+FROM Rating
+GROUP BY Movie_ID;
+
+
+SELECT Movie_ID, Title, Release_Date
+FROM Movie
+WHERE Release_Date > '2020-01-01';
+
+SELECT Movie_ID, Title, Duration
+FROM Movie
+WHERE Duration >= 120;
+
+SELECT COUNT(*) AS TotalMovies FROM Movie;
+
+SELECT COUNT(*) AS TotalUsers FROM User;
+
+SELECT Movie_ID, Title
+FROM Movie
+WHERE Movie_ID IN (SELECT Movie_ID FROM Rating);
+
+-- Movies that have no rating (NOT IN)
+SELECT Movie_ID, Title
+FROM Movie
+WHERE Movie_ID NOT IN (SELECT Movie_ID FROM Rating);
+
+
+SELECT Movie_ID, Title, Duration
+FROM Movie
+WHERE Duration = (SELECT MAX(Duration) FROM Movie);
+
+SELECT Movie_ID, Title, Duration
+FROM Movie
+WHERE Duration = (SELECT MIN(Duration) FROM Movie);
+
+SELECT Movie_ID, Title, Duration
+FROM Movie
+WHERE Duration > (SELECT AVG(Duration) FROM Movie);
+
+
+SELECT Movie_ID, Title, Release_Date
+FROM Movie
+WHERE Release_Date = (SELECT MAX(Release_Date) FROM Movie);
+
+SELECT Movie_ID, Title, Release_Date
+FROM Movie
+WHERE Release_Date = (SELECT MIN(Release_Date) FROM Movie);
+
+SELECT Actor_ID, Actor_Name
+FROM Actor
+WHERE Actor_ID IN (SELECT Actor_ID FROM Movie_Actor);
+
+SELECT ma.Movie_ID, ma.Actor_ID, a.Actor_Name
+FROM Actor a
+RIGHT JOIN Movie_Actor ma ON ma.Actor_ID = a.Actor_ID;
+
+SELECT Movie_ID, Title
+FROM Movie
+WHERE Genre_ID = (SELECT Genre_ID FROM Movie WHERE Movie_ID = 1);
+
+SELECT Movie_ID, Title
+FROM Movie
+WHERE Movie_ID IN (SELECT Movie_ID FROM Recommendation);
+
+SELECT m.Movie_ID, m.Title
+FROM Movie m
+WHERE NOT EXISTS (
+  SELECT * FROM Rating r
+  WHERE r.Movie_ID = m.Movie_ID
+);
+
+SELECT m.Movie_ID, m.Title
+FROM Movie m
+WHERE EXISTS (
+  SELECT 1 FROM Review rv
+  WHERE rv.Movie_ID = m.Movie_ID
+);
+
+SELECT m.Movie_ID, m.Title
+FROM Movie m
+WHERE NOT EXISTS (
+  SELECT * FROM Review rv
+  WHERE rv.Movie_ID = m.Movie_ID
+);
